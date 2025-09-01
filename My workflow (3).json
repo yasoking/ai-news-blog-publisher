@@ -1,0 +1,206 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "daysInterval": 2
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -432,
+        208
+      ],
+      "id": "9ca3b1ab-107f-4f58-aa39-740ad4b0847a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://newsdata.io/api/1/news",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "pub_4067d0ed536643a9b5d271fab2519d23"
+            },
+            {
+              "name": "category",
+              "value": "sports"
+            },
+            {
+              "name": "language",
+              "value": "en"
+            },
+            {
+              "name": "size",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -224,
+        208
+      ],
+      "id": "1655ebb2-3219-4395-9c60-60d8c729c41d",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-1.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-1.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "you are an expert blog writer who creates engaging, original content. you excel writing top articles.",
+              "role": "model"
+            },
+            {
+              "content": "=Write a completely original blog post about this news:\nTitle: {{ $json.results[0].title }}\nDescription:{{ $json.results[0].description }}\n\nRequirements:\n- Create a unique and engaging title\n- Write EXACTLY 5 separate paragraphs (each in its own <p> tag)\n- Include your own analysis and perspective\n- Do NOT copy phrases from the original source\n- End with a thoughtful conclusion\n\nFormat the response as clean JSON without backticks:\n{\n  \"title\": \"Your creative blog title\",\n  \"content\": \"The full blog post content with HTML formatting including separate <p> tags for each paragraph\"\n}\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        208
+      ],
+      "id": "bf7058b9-bf5d-4881-8230-06b1f0646174",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "y1c2CEAJ2xiZxmrq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- Grab model output (works for OpenAI + Gemini) ---\nconst j = items[0].json;\n\nlet text =\n  j?.message?.content ??                              // OpenAI (some n8n nodes)\n  j?.choices?.[0]?.message?.content ??                // OpenAI (raw API shape)\n  j?.content?.parts?.[0]?.text ??                     // Gemini common shape\n  j?.candidates?.[0]?.content?.parts?.[0]?.text ??    // Gemini alternative\n  null;\n\nif (!text) {\n  throw new Error('Model output not found on known paths.');\n}\n\ntext = String(text).trim();\n\n// --- Strip code fences if present ---\nif (text.startsWith('```')) {\n  // remove leading ```json (or ```), and trailing ```\n  text = text.replace(/^```[a-z]*\\n?/i, '').replace(/```$/, '').trim();\n}\n\n// --- Extract the first JSON object from the string safely ---\nconst start = text.indexOf('{');\nconst end   = text.lastIndexOf('}');\nif (start === -1 || end === -1 || end <= start) {\n  throw new Error('No JSON object found in model output:\\n' + text.slice(0, 400));\n}\nconst jsonStr = text.slice(start, end + 1);\n\n// --- Parse JSON ---\nlet parsed;\ntry {\n  parsed = JSON.parse(jsonStr);\n} catch (e) {\n  // try a softer parse if there are stray newlines/tabs\n  parsed = JSON.parse(jsonStr.replace(/\\n/g, ' ').replace(/\\t/g, ' '));\n}\n\n// --- Guards ---\nif (!parsed.title || !parsed.content) {\n  throw new Error('Parsed JSON missing title/content keys. Got keys: ' + Object.keys(parsed).join(', '));\n}\n\n// --- Output for next nodes ---\nreturn [\n  {\n    json: {\n      title: parsed.title,\n      content: parsed.content\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        336,
+        208
+      ],
+      "id": "d9a122db-ac69-4bbf-825d-c2f8b1d16c8b",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/blogger/v3/blogs/2757402863398492139/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "kind",
+              "value": "blogger#post"
+            },
+            {
+              "name": "title",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "name": "content",
+              "value": "={{ $json.content }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        208
+      ],
+      "id": "15b6fd8f-1e1a-4c28-9224-a33eb7a6dbc7",
+      "name": "HTTP Request1",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "KFtaViSgqZh5VfUc",
+          "name": "Unnamed credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ef8356e4-6eb4-4dcc-aac6-bdb5a9becbd0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cde03d447d198b1698ec34e37b8f94f3b2d97c13af9ae81575b27c28130d0420"
+  },
+  "id": "Uv5ZvRWlLC2DLNgD",
+  "tags": []
+}

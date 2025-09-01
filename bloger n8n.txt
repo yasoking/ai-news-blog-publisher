@@ -1,0 +1,13 @@
+telegram bot api = 8396987148:AAELPrs1YR45IWSgnud63VR-s5fSHmwylyA
+gemini api = 8396987148:AAELPrs1YR45IWSgnud63VR-s5fSHmwylyA
+Client ID = 85079199548-2a29okbqo7099ld9fqhvvuu9e8voo70u.apps.googleusercontent.com
+client secret = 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
+VWYKxSnUv4LWxGz
+Grant Type: Authorization Code
+Auth URL: https://accounts.google.com/o/oauth2/v2/auth
+Access Token URL: https://oauth2.googleapis.com/token
+Scope: https://www.googleapis.com/auth/blogger
+Auth URI Parameters: access_type=offline&prompt=consent
+Chat ID : -4725505515
+website  = https://newsdata.io/
+api key = pub_4067d0ed536643a9b5d271fab2519d23
