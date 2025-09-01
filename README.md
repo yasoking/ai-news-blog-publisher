@@ -1,6 +1,6 @@
-<img width="1224" height="677" alt="image" src="https://github.com/user-attachments/assets/f69a9a68-492c-4db1-9592-d9cde039cf2d" />
-<img width="1085" height="155" alt="image" src="https://github.com/user-attachments/assets/78c2501c-5d07-4eca-a9f1-8e540dc71afa" />
-<img width="830" height="691" alt="image" src="https://github.com/user-attachments/assets/ecb017dc-941a-47a7-81c4-f6e9c3940a7d" />
+<img width="1234" height="677" alt="Workflow Overview" src="https://github.com/user-attachments/assets/69b9a488-492c-4d01-9932-d9c4e939cf2f" />
+<img width="1885" height="135" alt="n8n Interface" src="https://github.com/user-attachments/assets/78c28d1c-5087-4eca-a9f1-8dc348dc71afa" />
+<img width="838" height="691" alt="Content Processing" src="https://github.com/user-attachments/assets/cc8d17dc-941a-47a7-83c4-f6efec3948a7" />
 News Aggregator & Publisher (n8n Workflow)
 This project uses n8n workflows to collect news from various APIs, schedule content, and automatically publish to both a Blogger site and Telegram channel.
 
