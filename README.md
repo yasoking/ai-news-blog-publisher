@@ -5,9 +5,9 @@ News Aggregator & Publisher (n8n Workflow)
 This project uses n8n workflows to collect news from various APIs, schedule content, and automatically publish to both a Blogger site and Telegram channel.
 
 Overview
-<p1>This n8n-based system automatically:<p1/>
+This n8n-based system automatically:
 
-Fetches news from multiple API sources
+Fetches news from multiple API sources<br/>
 
 Processes and formats the content
 
