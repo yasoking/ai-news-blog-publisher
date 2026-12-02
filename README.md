@@ -38,19 +38,27 @@ flowchart LR
     E --> F[Published Article]
 ```
 
-## Workflow Demonstration
+## Project Demonstration
 
-### Main Automation Workflow
+### 1. Workflow Architecture
 
-<img width="1224" alt="n8n Automation Workflow" src="https://github.com/user-attachments/assets/f69a9a68-492c-4db1-9592-d9cde039cf2d" />
+The automated pipeline integrates scheduled execution, news API retrieval, AI-powered content generation, JavaScript processing, Blogger publishing, and Telegram notifications.
 
-### System Demonstration
+![Workflow Architecture](screenshots/workflow-architecture.webp)
 
-<img width="1085" alt="Automation Demonstration" src="https://github.com/user-attachments/assets/78c2501c-5d07-4eca-a9f1-8e540dc71afa" />
+### 2. Automated Blogger Publishing
 
-### Application Output
+Generated news articles are automatically published through the Google Blogger API.
 
-<img width="830" alt="Application Output" src="https://github.com/user-attachments/assets/ecb017dc-941a-47a7-81c4-f6e9c3940a7d" />
+![Blogger Publishing](screenshots/blogger-publishing.png)
+
+### 3. Telegram Notifications
+
+The workflow sends automated notifications to Telegram following the publishing process.
+
+![Telegram Notifications](screenshots/telegram-notification.webp)
+
+
 
 ## Technical Stack
 
