@@ -1,104 +1,195 @@
-<img width="1224" height="677" alt="image" src="https://github.com/user-attachments/assets/f69a9a68-492c-4db1-9592-d9cde039cf2d" />
-<img width="1085" height="155" alt="image" src="https://github.com/user-attachments/assets/78c2501c-5d07-4eca-a9f1-8e540dc71afa" />
-<img width="830" height="691" alt="image" src="https://github.com/user-attachments/assets/ecb017dc-941a-47a7-81c4-f6e9c3940a7d" />
-News Aggregator & Publisher (n8n Workflow)
-This project uses n8n workflows to collect news from various APIs, schedule content, and automatically publish to both a Blogger site and Telegram channel.
 
-Overview
-This n8n-based system automatically:
+# AI News Aggregator & Publisher
 
-Fetches news from multiple API sources<br/>
+![n8n](https://img.shields.io/badge/n8n-Workflow_Automation-EA4B71)
+![Google Gemini](https://img.shields.io/badge/Google-Gemini-4285F4)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E)
+![Blogger](https://img.shields.io/badge/Blogger-API-FF5722)
+![REST API](https://img.shields.io/badge/REST-API-009688)
 
-Processes and formats the content
+## Project Overview
 
-Schedules publications for optimal timing
+An AI-powered news aggregation and publishing system built with n8n, Google Gemini, JavaScript, and REST APIs.
 
-Publishes to Blogger/Blogspot
+The system automatically retrieves news from external sources, processes the retrieved information using a Large Language Model (LLM), generates structured article content, and publishes articles directly to Google Blogger.
 
-Sends to Telegram channel via bot
+The project demonstrates the integration of artificial intelligence, workflow automation, external APIs, structured data processing, and automated content publishing.
 
-Prerequisites
-n8n instance (self-hosted or cloud)
+## Key Features
 
-Telegram Bot Token (from @BotFather)
+- Automated news retrieval using the NewsData.io API.
+- AI-powered article generation using Google Gemini.
+- Scheduled workflow execution every two days.
+- Structured JSON output processing.
+- JavaScript-based content extraction and validation.
+- Automatic article publishing through the Google Blogger API.
+- OAuth-based authentication for Blogger integration.
+- Configurable news categories and languages.
+- Modular and extensible workflow architecture.
 
-Blogger API access
+## System Architecture
 
-News API keys from your preferred sources
+```mermaid
+flowchart LR
+    A[Schedule Trigger] --> B[NewsData.io API]
+    B --> C[Google Gemini]
+    C --> D[JavaScript Processing]
+    D --> E[Google Blogger API]
+    E --> F[Published Article]
+```
 
-Installation
-Set up n8n (if not already installed):
+## Workflow Demonstration
 
-bash
-npm install n8n -g
-n8n start
-Import the workflow:
+### Main Automation Workflow
 
-Open your n8n interface
+<img width="1224" alt="n8n Automation Workflow" src="https://github.com/user-attachments/assets/f69a9a68-492c-4db1-9592-d9cde039cf2d" />
 
-Go to Workflows → Import from File
+### System Demonstration
 
-Select the provided JSON workflow file
+<img width="1085" alt="Automation Demonstration" src="https://github.com/user-attachments/assets/78c2501c-5d07-4eca-a9f1-8e540dc71afa" />
 
-Configure credentials:
+### Application Output
 
-Telegram Bot Token
+<img width="830" alt="Application Output" src="https://github.com/user-attachments/assets/ecb017dc-941a-47a7-81c4-f6e9c3940a7d" />
 
-Blogger OAuth credentials
+## Technical Stack
 
-News API keys
+| Technology | Purpose |
+|---|---|
+| n8n | Workflow orchestration and automation |
+| Google Gemini | AI-powered content generation |
+| JavaScript | Data transformation and validation |
+| NewsData.io | External news retrieval |
+| Google Blogger API | Automated article publishing |
+| REST APIs | Communication between external services |
+| OAuth 2.0 | Blogger authentication |
+| JSON | Structured data exchange |
 
-Schedule preferences
+## Workflow Architecture
 
-Workflow Configuration
-1. News Collection Nodes
-Configure HTTP Request nodes for each news source
+### 01 — Scheduled Execution
 
-Set up API keys and parameters for each source
+The Schedule Trigger initiates the automation every two days, eliminating the need for manual workflow execution.
 
-Adjust parsing as needed for different response formats
+### 02 — News Retrieval
 
-2. Content Processing
-Use Function nodes to format content consistently
+An HTTP Request node retrieves news data from the NewsData.io API.
 
-Set up filters to remove duplicates or irrelevant content
+Configurable parameters include:
 
-Add metadata for scheduling and categorization
+- News category
+- Article language
+- Number of retrieved articles
 
-3. Scheduling
-Configure Schedule trigger nodes for automated execution
+### 03 — AI Content Generation
 
-Set appropriate intervals (e.g., hourly, daily)
+Google Gemini processes the retrieved news information and generates structured article content containing:
 
-Add conditional logic for different time zones
+- Article title
+- Article content
 
-4. Publisher Nodes
-Blogger Integration:
+### 04 — Data Processing and Validation
 
-Set up OAuth connection to Google Blogger
+A custom JavaScript node processes the AI-generated response before publishing.
 
-Configure blog ID and publishing options
+The processing logic includes:
 
-Telegram Integration:
+- Extraction of model-generated content.
+- Removal of Markdown code fences.
+- JSON extraction and parsing.
+- Validation of required title and content fields.
+- Error handling for invalid or incomplete model responses.
+- Preparation of structured publishing data.
 
-Add Telegram bot token
+### 05 — Automated Publishing
 
-Set channel username (@yourchannel)
+The processed article is submitted to the Google Blogger API through an authenticated HTTP POST request.
 
-Configure message formatting
+The workflow publishes the generated title and article content directly to the configured Blogger website.
 
-Usage
-Manual trigger: Execute the workflow manually to test
+## Repository Structure
 
-Automated operation: The workflow will run automatically based on your schedule settings
+```text
+AI-bloger/
+├── My workflow (3).json
+├── bloger n8n.txt
+└── README.md
+```
 
-Monitoring: Check the workflow history for any errors or issues
+## Installation and Configuration
 
-Customization
-Add new news sources by duplicating and modifying HTTP Request nodes
+### Prerequisites
 
-Adjust content formatting in the Function nodes
+- A running n8n instance.
+- A NewsData.io API account.
+- Google Gemini API credentials.
+- A Google Blogger account.
+- Google OAuth 2.0 credentials.
 
-Modify publishing schedule in the Schedule trigger nodes
+### Setup Instructions
 
-Add additional publishing platforms as needed
+1. Clone or download this repository.
+2. Open your n8n instance.
+3. Import the provided workflow JSON file.
+4. Configure your NewsData.io credentials.
+5. Configure your Google Gemini credentials and select a supported model.
+6. Configure Google Blogger OAuth 2.0 authentication.
+7. Replace the Blogger blog ID with your own.
+8. Configure the desired execution schedule.
+9. Execute the workflow manually to verify its functionality.
+10. Publish or activate the workflow for scheduled execution.
+
+## Security Configuration
+
+Before deploying the workflow:
+
+- Store API keys in n8n credentials rather than directly in workflow parameters.
+- Never commit authentication tokens or API keys to GitHub.
+- Configure OAuth permissions according to the required API operations.
+- Review exported workflow files for sensitive information before sharing them publicly.
+
+## Potential Use Cases
+
+- Automated technology news websites.
+- Industry-specific news aggregation.
+- Educational content publishing.
+- AI-assisted digital media workflows.
+- Automated blog management.
+- Scheduled content marketing.
+
+## Future Improvements
+
+- Integration with additional news providers.
+- Redis-based article deduplication.
+- Telegram and social media publishing.
+- Source attribution and fact-checking.
+- Automated image generation.
+- Human approval before publication.
+- Centralized logging and monitoring.
+- Retry mechanisms for failed API requests.
+- Database integration for publication history.
+
+## Engineering Skills Demonstrated
+
+- AI and LLM integration
+- Workflow automation
+- REST API integration
+- JavaScript programming
+- JSON data processing
+- OAuth authentication
+- Scheduled task orchestration
+- Automated content publishing
+- System integration
+
+## Author
+
+**Yaser Raslan**
+
+Mechatronics Engineer | AI Automation Developer
+
+- GitHub: https://github.com/yasoking
+- LinkedIn: https://www.linkedin.com/in/yaso-raslan-b913b6255/
+
+## Project Status
+
+Functional automation prototype developed to demonstrate AI-powered news processing and automated content publishing.
