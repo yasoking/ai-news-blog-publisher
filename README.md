@@ -44,19 +44,21 @@ flowchart LR
 
 The automated pipeline integrates scheduled execution, news API retrieval, AI-powered content generation, JavaScript processing, Blogger publishing, and Telegram notifications.
 
-![Workflow Architecture](screenshots/workflow-architecture.webp)
+![Workflow Architecture](https://github.com/user-attachments/assets/78c2501c-5d07-4eca-a9f1-8e540dc71afa)
 
 ### 2. Automated Blogger Publishing
 
 Generated news articles are automatically published through the Google Blogger API.
 
-![Blogger Publishing](screenshots/blogger-publishing.png)
+![Blogger Publishing](https://github.com/user-attachments/assets/f69a9a68-492c-4db1-9592-d9cde039cf2d)
 
 ### 3. Telegram Notifications
 
 The workflow sends automated notifications to Telegram following the publishing process.
 
-![Telegram Notifications](screenshots/telegram-notification.webp)
+![Telegram Notifications](https://github.com/user-attachments/assets/ecb017dc-941a-47a7-81c4-f6e9c3940a7d)
+
+
 
 
 
